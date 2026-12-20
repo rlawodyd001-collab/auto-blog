@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rlawodyd001-collab.github.io/auto-blog/sitemap.xml

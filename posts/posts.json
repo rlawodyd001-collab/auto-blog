@@ -1,0 +1,89 @@
+{
+  "site": {
+    "name": "알아두면 쏠쏠함",
+    "tagline": "생활·자동차·지원금 노트",
+    "baseUrl": "https://rlawodyd001-collab.github.io/auto-blog/",
+    "repo": "https://github.com/rlawodyd001-collab/auto-blog",
+    "language": "ko-KR",
+    "channels": {
+      "threads": "https://www.threads.com/@boom3_324",
+      "naverBlog": "https://blog.naver.com/as011118",
+      "lotto": "https://lotto-ai-6kyf.onrender.com",
+      "saju": "https://rlawodyd001-collab.github.io/saju-manseryeok/"
+    }
+  },
+  "categories": [
+    { "slug": "car", "label": "자동차", "chipClass": "chip-car" },
+    { "slug": "life", "label": "생활꿀팁", "chipClass": "chip-life" },
+    { "slug": "travel", "label": "겨울여행", "chipClass": "chip-travel" }
+  ],
+  "posts": [
+    {
+      "slug": "car-warmup",
+      "file": "posts/car-warmup.html",
+      "url": "https://rlawodyd001-collab.github.io/auto-blog/posts/car-warmup.html",
+      "title": "겨울철 자동차 예열, 30초~1분이면 충분할까?",
+      "shortTitle": "겨울철 예열",
+      "description": "국토교통부·한국교통안전공단(TS) 공식 안내 기준으로 겨울철 적정 예열 시간(30초~1분)과 배터리·타이어 공기압·성에 제거 방법까지 정리했습니다.",
+      "category": "car",
+      "categoryLabel": "자동차",
+      "publishedAt": "2026-12-20T20:30:00+09:00",
+      "modifiedAt": "2026-12-21T00:45:00+09:00",
+      "date": "2026-12-20",
+      "readingTime": 5,
+      "image": "assets/car-warmup.png",
+      "imageAlt": "겨울철 자동차 예열, 30초~1분이면 충분! 요약 카드뉴스",
+      "thumbClass": "is-square-dark",
+      "keywords": ["겨울철 자동차 예열", "예열 30초", "배터리 성능", "타이어 공기압", "성에 제거"],
+      "sources": [
+        "https://www.korea.kr/multi/visualNewsView.do?newsId=148923209",
+        "https://main.kotsa.or.kr/portal/contents.do?menuCode=01070403",
+        "https://main.kotsa.or.kr/portal/bbs/report_view.do?bbscCode=report&bbscSeqn=18476&menuCode=05010200"
+      ]
+    },
+    {
+      "slug": "point-expiry",
+      "file": "posts/point-expiry.html",
+      "url": "https://rlawodyd001-collab.github.io/auto-blog/posts/point-expiry.html",
+      "title": "12월 31일 포인트 소멸 팩트체크 (통신사·기프티콘·멤버십)",
+      "shortTitle": "연말 포인트 소멸",
+      "description": "12월 31일에 포인트가 다 사라진다는 말은 절반만 사실입니다. 통신 3사 포인트 한도 폐지, 기프티콘 환불 기준, 실제로 소멸하는 VIP 선택 혜택·CJ ONE·해피포인트·L.POINT를 공식 자료로 정리했습니다.",
+      "category": "life",
+      "categoryLabel": "생활꿀팁",
+      "publishedAt": "2026-12-20T09:00:00+09:00",
+      "modifiedAt": "2026-12-21T00:45:00+09:00",
+      "date": "2026-12-20",
+      "readingTime": 5,
+      "image": "assets/point-expiry.png",
+      "imageAlt": "12월 31일이면 포인트 다 사라질까? 팩트체크 요약 카드뉴스",
+      "thumbClass": "is-square-cream",
+      "keywords": ["연말 포인트 소멸", "신유형 상품권 표준약관", "기프티콘 환불", "통신사 멤버십 포인트", "CJ ONE", "해피포인트", "L.POINT"],
+      "sources": [
+        "https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=12&nttSn=46428"
+      ]
+    },
+    {
+      "slug": "morningcalm-light",
+      "file": "posts/morningcalm-light.html",
+      "url": "https://rlawodyd001-collab.github.io/auto-blog/posts/morningcalm-light.html",
+      "title": "가평 아침고요수목원 오색별빛정원전 (2026~2027) 방문 가이드",
+      "shortTitle": "오색별빛정원전",
+      "description": "2026년 12월 4일부터 2027년 3월 14일까지 열리는 가평 아침고요수목원 오색별빛정원전의 기간, 점등 시간, 입장료, 토요일 연장 운영, 대중교통 막차와 유의사항을 공식 안내 기준으로 정리했습니다.",
+      "category": "travel",
+      "categoryLabel": "겨울여행",
+      "publishedAt": "2026-12-20T12:40:00+09:00",
+      "modifiedAt": "2026-12-21T00:45:00+09:00",
+      "date": "2026-12-20",
+      "readingTime": 6,
+      "image": "assets/morningcalm.jpg",
+      "imageAlt": "눈 내린 밤, 오색 조명으로 물든 가평 아침고요수목원 정원의 풍경",
+      "thumbClass": "photo",
+      "keywords": ["아침고요수목원", "오색별빛정원전", "가평 겨울 여행", "아침고요수목원 입장료", "오색별빛정원전 기간"],
+      "sources": [
+        "https://www.morningcalm.co.kr/use/use01.php",
+        "https://www.morningcalm.co.kr/about/about03.php",
+        "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=77816"
+      ]
+    }
+  ]
+}
