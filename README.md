@@ -10,7 +10,7 @@
 
 ```text
 auto-blog/
-├── index.html                 # 홈 (마스트헤드 + 카테고리 필터 + 글 카드 + 채널 허브)
+├── index.html                 # 홈 (마스트헤드 + 무료 도구 배너 + 카테고리 필터 + 글 카드 + 채널 허브)
 ├── posts/
 │   ├── car-warmup.html        # 겨울철 자동차 예열
 │   ├── point-expiry.html      # 12월 31일 포인트 소멸 팩트체크
@@ -43,6 +43,11 @@ python3 -m http.server 8000
 - 저장소 설정 → **Pages** → Source: `Deploy from a branch` → Branch: `main`, 폴더: `/ (root)`
 - `main`에 푸시하면 1~2분 안에 자동 반영됩니다.
 - 커스텀 도메인·빌드 단계는 없습니다. (무료 플랜 유지)
+
+## 무료 도구 배너
+
+- 홈 마스트헤드 아래 `.tools-strip`에 로또 AI 분석기·사주 만세력 배너 2장이, 각 글에는 `.tool-banners` 컴팩트 박스가 `공식 출처` 아래·`이어서 읽기` 위에 들어갑니다.
+- 새 글을 만들 때도 이 `.tool-banners` 블록을 그대로 복사해 넣으면 됩니다. (링크는 절대 주소, `target="_blank" rel="noopener"`)
 
 ## 새 글 추가하는 방법
 

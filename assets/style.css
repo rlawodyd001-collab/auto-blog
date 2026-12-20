@@ -41,6 +41,20 @@
 
   --header-bg: rgba(250, 248, 243, 0.86);
   --theme-icon: "☀";
+
+  /* Free tool banner (light: ink card on paper / dark: paper card on ink) */
+  --banner-bg: linear-gradient(135deg, #1b1e24 0%, #17191d 55%, #3a1f0e 100%);
+  --banner-ink: #faf8f3;
+  --banner-ink-2: #d9d2c5;
+  --banner-tag: #ffb182;
+  --banner-tag-bg: rgba(240, 138, 75, 0.14);
+  --banner-tag-border: rgba(240, 138, 75, 0.42);
+  --banner-cta-bg: #f08a4b;
+  --banner-cta-bg-hover: #ffa366;
+  --banner-cta-ink: #1c1207;
+  --banner-glow: rgba(240, 138, 75, 0.34);
+  --banner-shadow: 0 20px 44px -24px rgba(58, 31, 14, 0.66);
+  --banner-shadow-hover: 0 28px 54px -24px rgba(58, 31, 14, 0.78);
 }
 
 /* Dark palette: follows the OS unless the reader picked light explicitly */
@@ -68,6 +82,19 @@
     --cat-travel-fg: #c3acff;
 
     --header-bg: rgba(16, 18, 21, 0.86);
+
+    --banner-bg: linear-gradient(135deg, #faf8f3 0%, #f7f1e6 55%, #fbe4d0 100%);
+    --banner-ink: #17191d;
+    --banner-ink-2: #464c59;
+    --banner-tag: #9a3c0a;
+    --banner-tag-bg: rgba(184, 74, 16, 0.1);
+    --banner-tag-border: rgba(154, 60, 10, 0.34);
+    --banner-cta-bg: #b84a10;
+    --banner-cta-bg-hover: #9a3c0a;
+    --banner-cta-ink: #fff7ef;
+    --banner-glow: rgba(240, 138, 75, 0.3);
+    --banner-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.85);
+    --banner-shadow-hover: 0 28px 56px -24px rgba(0, 0, 0, 0.95);
   }
 }
 
@@ -94,6 +121,18 @@
   --cat-travel-bg: #241b3d;
   --cat-travel-fg: #c3acff;
   --header-bg: rgba(16, 18, 21, 0.86);
+  --banner-bg: linear-gradient(135deg, #faf8f3 0%, #f7f1e6 55%, #fbe4d0 100%);
+  --banner-ink: #17191d;
+  --banner-ink-2: #464c59;
+  --banner-tag: #9a3c0a;
+  --banner-tag-bg: rgba(184, 74, 16, 0.1);
+  --banner-tag-border: rgba(154, 60, 10, 0.34);
+  --banner-cta-bg: #b84a10;
+  --banner-cta-bg-hover: #9a3c0a;
+  --banner-cta-ink: #fff7ef;
+  --banner-glow: rgba(240, 138, 75, 0.3);
+  --banner-shadow: 0 22px 46px -24px rgba(0, 0, 0, 0.85);
+  --banner-shadow-hover: 0 28px 56px -24px rgba(0, 0, 0, 0.95);
 }
 
 /* Manual override: reader chose light */
@@ -771,7 +810,7 @@ button {
 
 .hub-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -1492,6 +1531,250 @@ button {
 }
 
 /* ==========================================================================
+   Free tool banners (로또·사주 무료 웹앱)
+   ========================================================================== */
+
+.tools-strip {
+  padding-block: clamp(2px, 0.6vw, 8px) clamp(10px, 1.8vw, 20px);
+}
+
+.tools-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-bottom: 16px;
+}
+
+.tools-strip-head .eyebrow {
+  margin-bottom: 6px;
+}
+
+.tools-strip-title {
+  font-size: clamp(1.3rem, 2.3vw, 1.65rem);
+  letter-spacing: -0.04em;
+}
+
+.tools-strip-note {
+  font-size: 0.86rem;
+  color: var(--ink-3);
+}
+
+.tools-strip-grid,
+.tool-banners-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
+}
+
+.tool-banner,
+a.tool-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  min-width: 0;
+  padding: 24px 24px 22px;
+  border-radius: var(--radius-l);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(360px 210px at 100% 0%, var(--banner-glow), transparent 70%),
+    var(--banner-bg);
+  color: var(--banner-ink);
+  text-decoration: none;
+  font-weight: inherit;
+  box-shadow: var(--banner-shadow);
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+a.tool-banner:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: var(--banner-shadow-hover);
+  text-decoration: none;
+}
+
+.tool-banner::after {
+  content: attr(data-emoji);
+  position: absolute;
+  right: -4px;
+  top: -16px;
+  z-index: -1;
+  font-size: 6.6rem;
+  line-height: 1;
+  opacity: 0.17;
+  transform: rotate(-10deg);
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+a.tool-banner:hover::after {
+  transform: rotate(-4deg) scale(1.08);
+  opacity: 0.24;
+}
+
+.tool-banner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--banner-tag-border);
+  background: var(--banner-tag-bg);
+  color: var(--banner-tag);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tool-banner-tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.tool-banner .tool-banner-title {
+  display: block;
+  font-size: clamp(1.2rem, 1.9vw, 1.42rem);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  color: var(--banner-ink);
+}
+
+.tool-banner-free {
+  font-size: 0.76em;
+  font-weight: 750;
+  color: var(--banner-tag);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.tool-banner-desc {
+  display: block;
+  max-width: 32em;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--banner-ink-2);
+}
+
+.tool-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 7px;
+  padding: 9px 17px;
+  border-radius: 999px;
+  background: var(--banner-cta-bg);
+  color: var(--banner-cta-ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px -10px rgba(0, 0, 0, 0.55);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+a.tool-banner:hover .tool-banner-cta {
+  background: var(--banner-cta-bg-hover);
+  transform: translateX(2px);
+}
+
+/* Compact banner box inside articles */
+
+.tool-banners {
+  margin-top: 2.3em;
+  padding: 20px;
+  border-radius: var(--radius-m);
+  border: 1px solid var(--line);
+  background: var(--bg-tint);
+}
+
+.tool-banners-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 14px;
+}
+
+.tool-banners-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.tool-banners-label::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.tool-banners-title {
+  font-size: 1.02rem;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.tool-banners .tool-banner,
+.tool-banners a.tool-banner {
+  gap: 7px;
+  padding: 18px 18px 16px;
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-soft);
+}
+
+.tool-banners a.tool-banner:hover {
+  box-shadow: var(--banner-shadow);
+}
+
+.tool-banners .tool-banner::after {
+  top: -8px;
+  right: -8px;
+  font-size: 4.6rem;
+}
+
+.tool-banners .tool-banner-tag {
+  padding: 3px 9px;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+
+.tool-banners .tool-banner .tool-banner-title {
+  font-size: 1.06rem;
+}
+
+.tool-banners .tool-banner-desc {
+  font-size: 0.85rem;
+  line-height: 1.58;
+}
+
+.tool-banners .tool-banner-cta {
+  margin-top: 5px;
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
    Responsive
    ========================================================================== */
 
@@ -1573,6 +1856,34 @@ button {
     grid-template-columns: 1fr;
   }
 
+  .tools-strip-grid,
+  .tool-banners-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tool-banner,
+  a.tool-banner {
+    padding: 20px 20px 18px;
+  }
+
+  .tool-banner::after {
+    font-size: 5rem;
+    top: -12px;
+  }
+
+  .tool-banners {
+    padding: 16px;
+  }
+
+  .tool-banners a.tool-banner {
+    padding: 16px;
+  }
+
+  .tool-banners .tool-banner::after {
+    font-size: 4rem;
+    top: -6px;
+  }
+
   .related-grid {
     grid-template-columns: 1fr;
   }
@@ -1608,6 +1919,8 @@ button {
   .site-header,
   .site-footer,
   .hub,
+  .tools-strip,
+  .tool-banners,
   .related,
   .back-row,
   .theme-toggle,
