@@ -341,24 +341,29 @@ button {
   display: block;
 }
 
-.theme-toggle .icon-moon {
+/* In light mode show the moon (action: go dark); in dark mode show the sun */
+.theme-toggle .icon-sun {
   display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
 }
 
 :root[data-theme="dark"] .theme-toggle .icon-sun {
-  display: none;
+  display: block;
 }
 
 :root[data-theme="dark"] .theme-toggle .icon-moon {
-  display: block;
+  display: none;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .theme-toggle .icon-sun {
-    display: none;
+    display: block;
   }
   :root:not([data-theme="light"]) .theme-toggle .icon-moon {
-    display: block;
+    display: none;
   }
 }
 
@@ -1451,7 +1456,7 @@ button {
   color: var(--ink);
 }
 
-.related-info span {
+.related-info > span:last-child {
   display: block;
   margin-top: 4px;
   font-size: 0.76rem;
